@@ -1,0 +1,79 @@
+.app-shell {
+  --bar: 80px;
+  --gutter: clamp(24px, 5vw, 110px);
+  min-height: 100dvh;
+  background: #0c1511;
+}
+.app-shell.at-tee {
+  background:
+    linear-gradient(90deg, rgba(4,17,13,.83), rgba(4,17,13,.59) 34%, transparent 73%),
+    linear-gradient(180deg, #04100c70, transparent 25%, transparent 78%, #04100c45),
+    url('/practice.png') 70% 50% / cover no-repeat, #07140e;
+}
+.topline { position: relative; z-index: 4; border-bottom: 1px solid #ffffff20; background: #0b1511; }
+.at-tee .topline { background: #07140e55; backdrop-filter: blur(15px); }
+.nav-wrap {
+  max-width: 1920px;
+  padding: 0 var(--gutter);
+  min-height: var(--bar);
+  margin: auto;
+  display: flex;
+  align-items: center;
+  gap: clamp(35px, 6vw, 120px);
+}
+.brand, .main-links, .main-links a, .expert-links a { display: flex; align-items: center; }
+.brand { color: #c4fb63; gap: .55rem; white-space: nowrap; }
+.brand strong { color: #f9fff8; font: 700 1.88rem/1 var(--display); text-transform: uppercase; transform: skew(-9deg); }
+.brand svg { width: 43px; }
+.main-links { gap: clamp(24px, 2.8vw, 58px); flex: 1; align-self: stretch; }
+.main-links a { height: 100%; gap: 7px; color: #ecf1ec; font-size: .96rem; font-weight: 550; position: relative; }
+.main-links a:hover, .expert-links a:hover { color: #d3ff8e; }
+.main-links .active { color: var(--accent); }
+.main-links .active:not(.expert-entry)::after {
+  content: ''; position: absolute; bottom: -1px; left: 0; width: 100%; height: 3px; background: currentColor;
+}
+.main-links .expert-entry {
+  border-radius: 30px;
+  border: 1px solid #e3f7ea55;
+  padding: 0 18px;
+  margin-left: auto;
+  height: 44px;
+  background: #07120f66;
+  font-size: .89rem;
+  gap: 10px;
+}
+.expert-entry.active { border-color: var(--accent); }
+.nav-toggle { display: none; }
+.expert-links { padding: .5rem var(--gutter); display: flex; gap: 8px; overflow-x: auto; border-bottom: 1px solid var(--stroke); }
+.expert-links a { gap: .5rem; min-height: 42px; white-space: nowrap; padding-inline: 1rem; color: var(--muted); font-weight: 600; font-size: .9rem; }
+.expert-links .active { background: var(--accent-deep); border-radius: 8px; color: var(--accent); }
+.app-content { margin: auto; }
+.at-tee .app-content { display: flex; flex-direction: column; justify-content: center; min-height: calc(100dvh - var(--bar) - 1px); padding: clamp(30px, 7vh, 90px) var(--gutter); }
+@media (max-width: 920px) {
+  .app-shell { --bar: 65px; --gutter: clamp(18px, 5vw, 45px); }
+  .nav-wrap { justify-content: space-between; }
+  .brand strong { font-size: 1.55rem; }
+  .brand svg { width: 36px; }
+  .nav-toggle { display: grid; place-items: center; width: 44px; height: 44px; color: white; border: 0; background: transparent; padding: 0; }
+  .main-links { display: none; }
+  .main-links[data-open=true] {
+    display: grid; position: absolute; inset: 100% 0 auto; padding: 12px var(--gutter) 18px;
+    background: #0b1913; box-shadow: 0 25px 35px #06120d60; gap: 4px;
+  }
+  .main-links a, .main-links .expert-entry { height: 48px; margin-left: 0; }
+  .main-links .active:not(.expert-entry)::after { display: none; }
+  .main-links a:not(.expert-entry) svg { display: none; }
+  .expert-links { padding-inline: 8px; }
+}
+@media (max-width: 720px) and (orientation: portrait) {
+  .app-shell.at-tee {
+    background:
+      linear-gradient(to bottom, #03130d80, transparent 12%, transparent 26%, #07140e 45%),
+      url('/practice.png') 85% top / auto 46dvh no-repeat, #07140e;
+  }
+  .at-tee .app-content { justify-content: flex-start; padding-top: max(115px, calc(37dvh - var(--bar))); padding-bottom: 20px; }
+  .at-tee .topline { backdrop-filter: none; background: #07140e50; }
+}
+@media (max-width: 920px) and (orientation: landscape) {
+  .app-shell.at-tee { background-position: 70% 50%; }
+}

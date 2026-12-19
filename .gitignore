@@ -1,0 +1,15 @@
+.venv/
+.tools/
+.run/
+data/
+datasets/synthetic/generated/
+datasets/experimental/private/
+datasets/reference/private/
+node_modules/
+dist/
+__pycache__/
+.pytest_cache/
+*.tsbuildinfo
+test-results/
+playwright-report/
+*.sqlite3*

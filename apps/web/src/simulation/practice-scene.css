@@ -1,0 +1,177 @@
+.practice-scene {
+  --scene-ink: #e8eee6;
+  --scene-muted: #a4b1a6;
+  --scene-green: #d7ed83;
+  background: #19231b;
+  border: 1px solid #35443a;
+  border-radius: 0.75rem;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.course-window {
+  position: relative;
+  height: clamp(20rem, 42vw, 36rem);
+  isolation: isolate;
+  background: #8ca392;
+}
+
+.course-renderer { position: absolute !important; inset: 0; }
+.course-renderer canvas { display: block; }
+
+.course-tools,
+.course-trace-key {
+  position: absolute;
+  margin: 0;
+  display: flex;
+  max-width: calc(100% - 1.5rem);
+  border: 1px solid #edf2e136;
+  color: #f0f3ea;
+  border-radius: 0.45rem;
+  background: #17241bea;
+}
+
+.course-tools {
+  left: 0.75rem;
+  top: 0.75rem;
+  padding: 0.22rem;
+  gap: 0.12rem;
+}
+
+.course-tools button,
+.course-play,
+.course-transport select {
+  border: 0;
+  border-radius: 0.3rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  gap: 0.4rem;
+  min-height: 2.35rem;
+  padding: 0.45rem 0.65rem;
+  color: var(--scene-ink);
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.course-tools button:hover:not(:disabled),
+.course-transport select:hover:not(:disabled),
+.course-play:hover:not(:disabled) {
+  background: #304337;
+}
+
+.course-tools button[aria-pressed='true'] {
+  color: #ecf8c5;
+  background: #40543d;
+}
+
+.course-tools button:disabled,
+.course-transport :is(button, input, select):disabled {
+  opacity: 0.43;
+  cursor: default;
+}
+
+.course-tools button:focus-visible,
+.course-transport :is(button, input, select):focus-visible {
+  outline: 2px solid var(--scene-green);
+  outline-offset: -2px;
+}
+
+.course-trace-key {
+  left: 0.75rem;
+  bottom: 0.7rem;
+  padding: 0.38rem 0.57rem;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+  font-size: 0.69rem;
+}
+
+.course-trace-key span { display: inline-flex; gap: 0.36rem; align-items: center; }
+.course-trace-key i { width: 0.7rem; height: 0.15rem; border-radius: 1rem; background: #e2ff84; }
+.course-trace-key .course-compare-key i { background: #f2b66f; }
+
+.course-transport {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) max-content auto;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 3.15rem;
+  padding: 0.28rem 0.65rem;
+}
+
+.course-play {
+  color: var(--scene-green);
+  min-width: 5.2rem;
+  justify-content: flex-start;
+}
+
+.course-transport input[type='range'] {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.5rem;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--scene-green);
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.course-transport select {
+  color-scheme: dark;
+  min-width: 3.2rem;
+  width: auto;
+  padding-inline: 0.43rem;
+  border: 1px solid #45584a;
+  background: #213126;
+}
+
+.course-timecode {
+  color: var(--scene-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.course-profile {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--scene-ink);
+  background: #202c24;
+  padding: 1rem;
+  text-align: center;
+}
+
+.course-profile svg { width: min(100%, 52rem); max-height: calc(100% - 2rem); }
+.course-profile svg text { fill: #b6c1b6; font-size: 13px; font-family: inherit; }
+.course-profile-caption { font-size: 0.8rem; color: var(--scene-muted); }
+.course-profile-empty span { font-size: 0.85rem; color: var(--scene-muted); max-width: 22rem; }
+
+@media (max-width: 850px) {
+  .course-window { height: clamp(18rem, 54vw, 29rem); }
+}
+
+@media (max-width: 540px) {
+  .course-window { height: 19rem; }
+  .course-tools { left: 0.45rem; top: 0.45rem; }
+  .course-tools button { min-width: 2.6rem; padding-inline: 0.4rem; }
+  .course-tools button span { display: none; }
+  .course-trace-key { left: 0.45rem; bottom: 0.45rem; }
+  .course-transport { gap: 0.42rem; padding: 0.24rem 0.42rem; }
+  .course-profile svg text { font-size: 20px; }
+  .course-play { min-width: 2.6rem; justify-content: center; }
+  .course-play span { display: none; }
+  .course-timecode { font-size: 0.64rem; }
+}
